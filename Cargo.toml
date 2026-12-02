@@ -1,0 +1,22 @@
+[package]
+name = "svyminer"
+version = "0.1.0"
+edition = "2021"
+description = "Открытый GPU-майнер SVY (SMW-16/2048 v1): ядро CUDA через smw_engine + stratum (диалект Suprnova). Комиссия разработчика 3 % времени; выключается --fee-off."
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+sha2 = "0.10"
+blake2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true       # убрать символы — тяжелее найти и подменить адрес (защита fee)
+panic = "abort"
+
+[[bin]]
+name = "svyminer"
+path = "src/main.rs"
